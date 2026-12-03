@@ -1,0 +1,7 @@
+a chaque fois il faut resupprimer les fichier cmake cache etc 
+rm -f CMakeCache.txt
+rm -rf CMakeFiles
+
+rm -rf build
+mkdir build
+cd build
