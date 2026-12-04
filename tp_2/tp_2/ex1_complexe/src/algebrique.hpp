@@ -1,11 +1,11 @@
-#ifndef ALGEBRIQUE__CPP
-#define ALGEBRIQUE__CPP
+#ifndef ALGEBRIQUE__HPP
+#define ALGEBRIQUE__HPP
 
 #include "complexe.hpp"
 #include <iostream>
 #include <string>
 class Polaire ; 
-class Ensemble;
+
 class Algebrique : public Complexe {
     double re ; 
     double im ;
@@ -18,11 +18,18 @@ class Algebrique : public Complexe {
         void setIm(const double & ) ;
         virtual Algebrique versAlgebrique() const override ;
         virtual void afficher(std::ostream &) const override ;
-        static Algebrique moyenne(Ensemble & ) ; 
+        Algebrique operator+(const Algebrique& ) ; 
+        Algebrique operator-(const Algebrique& ) ;
+        Algebrique operator*(const Algebrique& ) ; 
+        Algebrique operator/(const double& ) ; 
+
+
+
+        //static Algebrique moyenne(Ensemble & ) ; 
 };
 
 
-#endif ALGEBRIQUE__CPP
+#endif ALGEBRIQUE__HPP
 
 
 

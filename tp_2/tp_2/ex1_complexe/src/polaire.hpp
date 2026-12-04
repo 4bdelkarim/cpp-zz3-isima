@@ -1,10 +1,13 @@
-#ifndef POLAIRE__CPP
-#define POLAIRE__CPP
-
+#ifndef POLAIRE__HPP
+#define POLAIRE__HPP
+#include <numbers>
+#include <cmath>
 #include <iostream>
 #include <string>
 #include "complexe.hpp"
+
 class Algebrique; 
+
 class Polaire : public Complexe {
     double mod ;
     double arg ;
@@ -23,7 +26,7 @@ class Polaire : public Complexe {
 
 
 
-#endif POLAIRE__CPP
+#endif POLAIRE__HPP
 
 
 

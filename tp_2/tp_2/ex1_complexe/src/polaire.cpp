@@ -1,6 +1,8 @@
 #include "polaire.hpp"
 #include "algebrique.hpp"
 #include <cmath>
+#include <numbers>
+constexpr double pi = std::numbers::pi;
 Polaire::Polaire(const double  & Mod, const double & Arg):mod(Mod),arg(Arg){
 
 }
@@ -18,7 +20,7 @@ void Polaire::setMod(const double & Mod){
     mod=Mod;
 }
 void Polaire::setArg(const double & Arg) {
-    arg=Arg;
+    arg=std::remainder(Arg, 2 * pi);
 } 
 Algebrique Polaire::versAlgebrique() const {
     return  Algebrique( mod*std::cos(arg),mod*std::sin(arg));

@@ -1,6 +1,6 @@
 #include "algebrique.hpp"
 #include "polaire.hpp"
-#include "ensemble.hpp"
+//#include "ensemble.hpp"
 Algebrique::Algebrique(const double & Re, const double & Im):re(Re),im(Im){
 
 }
@@ -28,11 +28,24 @@ Algebrique Algebrique::versAlgebrique() const {
     return Algebrique(re , im);
 }
 
-Algebrique Algebrique::moyenne(Ensemble &  ens) {
-    if (ens.size()==0) {
-        return Algebrique();
-    }
-} 
+Algebrique Algebrique::operator+( const Algebrique& b){
+    return Algebrique(this->getRe() + b.getRe() , this->getIm() + b.getIm());
+}
+
+Algebrique Algebrique::operator-( const Algebrique& b){
+    return Algebrique(this->getRe() - b.getRe() , this->getIm() - b.getIm());
+}
+
+Algebrique Algebrique::operator*( const Algebrique& b){
+    return Algebrique(this->getRe() * b.getRe() - this->getIm() * b.getIm(), this->getRe() * b.getIm() + this->getIm() * b.getRe());
+}
+
+Algebrique Algebrique::operator/( const double& d){
+    return Algebrique(this->getRe()/d , this->getIm()/d);
+}
+
+
+
 
 
 
