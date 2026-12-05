@@ -1,0 +1,51 @@
+/*#ifndef CHAINE__HPP
+#define CHAINE__HPP
+
+#include <exception>
+#include <string>
+#include <iostream>
+#include "demangle.hpp"
+#include <typeinfo>
+#include <sstream>
+
+class ExceptionChaine : public std::exception {
+    std::string mssg;
+    public : 
+        ExceptionChaine(const std::string& type){
+            mssg="Conversion en chaine impossible pour '" 
+           + type + "'";;
+        }
+        const char * what() const noexcept override {
+            return mssg.c_str();
+        }
+};
+
+
+template <typename T>
+std::string chaine(const T& x) {
+    std::string type = demangle(typeid(x).name());
+    throw ExceptionChaine(type);
+}
+
+inline std::string chaine(const std::string& x) {
+    return x;
+}
+
+inline std::string chaine(int& x) {
+    std::stringstream ss;
+
+    ss << x ;
+    std::string resultat = ss.str();
+
+    return resultat;
+
+}
+
+inline std::string chaine(double& x) {
+    return std::to_string(x);
+}
+
+
+
+#endif CHAINE__HPP
+*/
