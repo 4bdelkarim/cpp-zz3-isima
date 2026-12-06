@@ -21,6 +21,7 @@ endif()
 # Mandatory: Add any new source files here
 set(sources
 	src/carte.cpp
+	src/usine.cpp
 	# src/paquet.cpp
 	# src/ressource.cpp
 	# src/usine.cpp
@@ -28,13 +29,13 @@ set(sources
 
 # Optional: Add any new header files here
 set(headers
-	# src/carte.hpp
+	src/carte.hpp
 	src/complexe.hpp
 	# src/consommateur.hpp
 	src/mouchard.hpp
 	# src/paquet.hpp
 	# src/ressource.hpp
-	# src/usine.hpp
+	src/usine.hpp
 	src/vecteur.hpp
 )
 #----------------------------------------
